@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <title>Drag and Drop - v1</title>
+  <style>
+    body { margin: 0; height: 100vh; overflow: hidden; font-family: sans-serif; }
+    .obj { position: absolute; width: 120px; height: 120px; cursor: grab;
+           user-select: none; touch-action: none; }
+    .obj:active { cursor: grabbing; }
+    #a { left: 80px;  top: 100px; }
+    #b { left: 260px; top: 160px; }
+    #c { left: 440px; top: 100px; }
+    #a { background: #e74c3c; }
+    #b { background: #2ecc71; }
+    #c { background: #3498db; }
+  </style>
+</head>
+<body>
+  <div class="obj" id="a"></div>
+  <div class="obj" id="b"></div>
+  <div class="obj" id="c"></div>
+  <script>
+    document.querySelectorAll('.obj').forEach(el => {
+      let dx = 0, dy = 0;
+
+      el.addEventListener('pointerdown', e => {
+        dx = e.clientX - el.offsetLeft;
+        dy = e.clientY - el.offsetTop;
+        el.setPointerCapture(e.pointerId);
+      });
+
+      el.addEventListener('pointermove', e => {
+        if (!el.hasPointerCapture(e.pointerId)) return;
+      const x = e.clientX - dx;
+      const y = e.clientY - dy;
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+      });
+    });
+  </script>
+</body>
+</html>

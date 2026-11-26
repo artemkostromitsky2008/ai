@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <title>Drag and Drop - v5</title>
+  <style>
+    body { margin: 0; height: 100vh; overflow: hidden; font-family: sans-serif; }
+    .obj { position: absolute; width: 120px; height: 120px; cursor: grab;
+           user-select: none; touch-action: none; }
+    .obj:active { cursor: grabbing; }
+    #a { left: 80px;  top: 100px; }
+    #b { left: 260px; top: 160px; }
+    #c { left: 440px; top: 100px; }
+    /* напівпрозорі кольори в моделі RGB (RGBA), різні форми */
+    #a { background: rgba(231, 76, 60, 0.55); }                 /* квадрат */
+    #b { background: rgba(46, 204, 113, 0.55); border-radius: 50%; }  /* коло */
+    #c { background: rgba(52, 152, 219, 0.55);
+         clip-path: polygon(50% 0, 100% 100%, 0 100%); }        /* трикутник */
+    .obj { transition: transform .15s; }
+    .obj:active { transform: scale(1.1); }
+    #panel { position: fixed; left: 12px; bottom: 12px; }
+    #info { margin-left: 12px; }
+  </style>
+</head>
+<body>
+  <div class="obj" id="a"></div>
+  <div class="obj" id="b"></div>
+  <div class="obj" id="c"></div>
+  <div id="panel">
+    <button id="reset">Скинути позиції</button>
+    <span id="info">Перетягніть фігуру; подвійний клік змінює колір</span>
+  </div>
+  <script>
+    let zTop = 1;
+    document.querySelectorAll('.obj').forEach(el => {
+      let dx = 0, dy = 0;
+
+      el.addEventListener('pointerdown', e => {
+        dx = e.clientX - el.offsetLeft;
+        dy = e.clientY - el.offsetTop;
+        el.setPointerCapture(e.pointerId);
+      el.style.zIndex = ++zTop;   // активний об'єкт - поверх інших
+      });
+
+      el.addEventListener('pointermove', e => {
+        if (!el.hasPointerCapture(e.pointerId)) return;
+      // об'єкт не виходить за межі вікна
+      const x = Math.max(0, Math.min(e.clientX - dx, innerWidth - el.offsetWidth));
+      const y = Math.max(0, Math.min(e.clientY - dy, innerHeight - el.offsetHeight));
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        document.getElementById('info').textContent = `${el.id}: x = ${Math.round(x)}, y = ${Math.round(y)}`;
+      });
+
+      el.addEventListener('pointerup', () => {
+        localStorage.setItem('pos-' + el.id, JSON.stringify([el.style.left, el.style.top]));
+      });
+
+      // подвійний клік - випадковий напівпрозорий колір
+      el.addEventListener('dblclick', () => {
+        const c = () => Math.floor(Math.random() * 256);
+        el.style.background = `rgba(${c()}, ${c()}, ${c()}, 0.55)`;
+      });
+
+      const saved = JSON.parse(localStorage.getItem('pos-' + el.id));
+      if (saved) [el.style.left, el.style.top] = saved;
+    });
+
+    document.getElementById('reset').addEventListener('click', () => {
+      // порожній інлайн-стиль повертає початкові координати з CSS
+      document.querySelectorAll('.obj').forEach(el => el.style.left = el.style.top = el.style.zIndex = el.style.background = '');
+      Object.keys(localStorage).filter(k => k.startsWith('pos-')).forEach(k => localStorage.removeItem(k));
+    });
+  </script>
+</body>
+</html>

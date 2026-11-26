@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <title>Drag and Drop - v2</title>
+  <style>
+    body { margin: 0; height: 100vh; overflow: hidden; font-family: sans-serif; }
+    .obj { position: absolute; width: 120px; height: 120px; cursor: grab;
+           user-select: none; touch-action: none; }
+    .obj:active { cursor: grabbing; }
+    #a { left: 80px;  top: 100px; }
+    #b { left: 260px; top: 160px; }
+    #c { left: 440px; top: 100px; }
+    /* напівпрозорі кольори в моделі RGB (RGBA), різні форми */
+    #a { background: rgba(231, 76, 60, 0.55); }                 /* квадрат */
+    #b { background: rgba(46, 204, 113, 0.55); border-radius: 50%; }  /* коло */
+    #c { background: rgba(52, 152, 219, 0.55);
+         clip-path: polygon(50% 0, 100% 100%, 0 100%); }        /* трикутник */
+  </style>
+</head>
+<body>
+  <div class="obj" id="a"></div>
+  <div class="obj" id="b"></div>
+  <div class="obj" id="c"></div>
+  <script>
+    document.querySelectorAll('.obj').forEach(el => {
+      let dx = 0, dy = 0;
+
+      el.addEventListener('pointerdown', e => {
+        dx = e.clientX - el.offsetLeft;
+        dy = e.clientY - el.offsetTop;
+        el.setPointerCapture(e.pointerId);
+      });
+
+      el.addEventListener('pointermove', e => {
+        if (!el.hasPointerCapture(e.pointerId)) return;
+      const x = e.clientX - dx;
+      const y = e.clientY - dy;
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+      });
+    });
+  </script>
+</body>
+</html>
