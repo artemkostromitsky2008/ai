@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Артем Костромицький — вебсторінки та обслуговування ПК</title>
+<style>
+  body { margin:0; font-family:"Segoe UI",sans-serif; background:#f7f7fb; color:#1f2133; line-height:1.6; }
+  nav { display:flex; gap:20px; justify-content:center; padding:14px; background:#fff; }
+  nav a { color:#1f2133; text-decoration:none; }
+  header { text-align:center; padding:70px 20px; background:#4f46e5; color:#fff; }
+  section { max-width:900px; margin:0 auto; padding:30px 20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; }
+  .card { background:#fff; border-radius:14px; padding:18px; box-shadow:0 4px 14px #0001; }
+  .btn { display:inline-block; padding:12px 26px; border-radius:30px; background:#fff; color:#4f46e5; text-decoration:none; font-weight:600; }
+  footer { text-align:center; padding:20px; }
+</style>
+</head>
+<body>
+<nav><a href="#about">Про мене</a><a href="#services">Чим займаюся</a><a href="#contacts">Контакти</a></nav>
+<header>
+  <h1>Артем Костромицький</h1>
+  <p>Студент спеціальності «Комп’ютерні науки», веброзробник-початківець</p>
+  <a class="btn" href="#contacts">Зв’язатися</a>
+</header>
+<section id="about">
+  <h2>Про мене</h2>
+  <p>Навчаюся у Смілянському технологічному фаховому коледжі НУХТ. Вивчаю HTML5, CSS3, Git та прагну розвиватися у напрямі Front-End розробки.</p>
+</section>
+<section id="services">
+  <h2>Чим займаюся</h2>
+  <div class="grid">
+    <div class="card"><h3>Вебсторінки</h3><p>Семантична верстка на HTML5 і CSS3, макети на Flexbox.</p></div>
+    <div class="card"><h3>Обслуговування ПК</h3><p>Налаштування, обслуговування та модернізація персонального комп’ютера.</p></div>
+    <div class="card"><h3>Git / GitHub</h3><p>Основи роботи із системою контролю версій.</p></div>
+  </div>
+</section>
+<section id="contacts">
+  <h2>Контакти</h2>
+  <p><a href="mailto:artemkostromitsky08@gmail.com">artemkostromitsky08@gmail.com</a><br>
+     <a href="tel:+380682601161">+38 068 260 11 61</a><br>
+     <a href="https://github.com/theartemmaps1">github.com/theartemmaps1</a></p>
+</section>
+<footer>© 2026 Артем Костромицький</footer>
+</body>
+</html>
