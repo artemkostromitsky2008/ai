@@ -1,40 +1,30 @@
+﻿program AverageOnMainDiagonal;
 
-program Main;
+{$mode objfpc}{$H+}
 
 var
-  a: array[1..100, 1..100] of integer;
-  n, i, j, sum: integer;
-  avg: real;
+  matrix: array[1..100, 1..100] of real;
+  n, i, j: integer;
+  sum, average: real;
 
 begin
-  Randomize;
+  writeln('Enter the size of the square matrix (n):');
+  readln(n);
 
-  Write('Enter array size: ');
-  ReadLn(n);
-
-  if (n < 1) or (n > 100) then
-  begin
-    WriteLn('Invalid array size!');
-    Halt;
-  end;
+  writeln('Enter the elements of the matrix:');
+  for i := 1 to n do
+    for j := 1 to n do
+      read(matrix[i, j]);
+  readln;
 
   sum := 0;
-
   for i := 1 to n do
-  begin
-    for j := 1 to n do
-    begin
-      a[i, j] := Random(10) + 1;
-      Write(a[i, j]:4);
-    end;
-    WriteLn;
-  end;
+    sum := sum + matrix[i, i];
 
-  for i := 1 to n do
-    sum := sum + a[i, i];
+  average := sum / n;
 
-  avg := sum / n;
+  writeln('The average of the main diagonal elements is: ', average:0:2);
 
-  WriteLn('Arithmetic mean = ', avg:0:2);
-  ReadLn;
+  writeln('Press Enter to exit...');
+  readln;
 end.
